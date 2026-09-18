@@ -1,0 +1,394 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap");
+:root {
+  --fondo: #f5f0eb;
+  --blanco: #ffffff;
+  --verde: #6b705c;
+  --texto: #3f4635;
+  --borde: #d8d0c8;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+}
+h1 {
+  font-size: 80px;
+  margin: 20px 0;
+  letter-spacing: 3px;
+  font-weight: 700;
+  font-family: "Great Vibes", cursive;
+}
+.scroll {
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-top: 30px;
+}
+.scroll span {
+  display: inline-block;
+  animation: bajar 1.5s infinite;
+}
+
+@keyframes bajar {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(8px);
+  }
+}
+.bienvenida {
+  min-height:30vh;
+  padding: 70px 20px;
+  background: var(--fondo);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 2s ease, transform 2s ease;
+
+
+}
+.bienvenida .saludo,
+.bienvenida .nombre-invitado,
+.bienvenida .texto-bienvenida {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.bienvenida.visible .saludo {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bienvenida.visible .nombre-invitado {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.2s;
+}
+
+.bienvenida.visible .texto-bienvenida {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.4s;
+}
+.bienvenida.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nombre-invitado {
+  font-family: "Great Vibes", cursive;
+  font-size: 52px;
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.saludo {
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.texto-bienvenida {
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+.versiculo {
+  max-width: 500px;
+  margin: 0 auto;
+  font-size: 18px;
+  font-family: "Playfair Display", serif;
+  line-height: 1.8;
+  font-style: italic;
+}
+.referencia {
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 20px;
+  margin-bottom: 50px;
+  opacity: 0.7;
+}
+.fecha-boda {
+  margin-top: 45px;
+
+}
+.fecha {
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  letter-spacing: 6px;
+  margin: 0;
+}
+.dia {
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-top: 12px;
+  opacity: 0.7;
+}
+
+.mensaje {
+  font-size: 15px;
+  margin-top: 45px;
+  font-style: italic;
+  opacity: 0.8;
+}
+.decoracion {
+  font-size: 28px;
+  color: var(--verde);
+  margin: 10px 0;
+}
+.icono-seccion {
+  font-size: 28px;
+  color: var(--verde);
+}
+.cuenta {
+  min-height: 30vh;
+  padding: 60px 20px;
+  background: var(--blanco);
+  text-align: center;
+}
+
+.titulo-cuenta {
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+  margin-bottom: 40px;
+}
+
+.contador {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+}
+
+.contador div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 85px;
+  padding: 10px 0;
+}
+
+.contador span {
+  font-family: "Playfair Display", serif;
+  font-size: 40px;
+  font-weight: 400;
+}
+
+.contador small {
+  margin-top: 10px;
+  padding-top: 6px;
+  border-top: 2px solid var(--verde);
+  width: 70px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  opacity: 0.7;
+}
+.ceremonia {
+  min-height: 40vh;
+  padding: 80px 20px;
+  background: var(--fondo);
+  text-align: center;
+}
+
+.etiqueta {
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.ceremonia h2 {
+  font-family: "Great Vibes", cursive;
+  font-size: 34px;
+  font-weight: 400;
+  margin: 25px auto;
+  max-width: 400px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #d8d0c8;
+}
+
+.hora-ceremonia {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.direccion-ceremonia {
+  font-size: 14px;
+  opacity: 0.8;
+  margin-top: 15px;
+}
+.separador {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 24px;
+  color: var(--verde);
+}
+.separador::before,
+.separador::after {
+  content: "";
+  width: 100px;
+  height: 1.5px;
+  background: var(--borde);
+}
+.ubicacion {
+  min-height: 35vh;
+  padding: 50px 20px;
+  background: var(--blanco);
+  text-align: center;
+}
+.ubicacion iframe {
+  display: none;
+  width: 100%;
+  max-width: 600px;
+  height: 350px;
+  border: 0;
+  margin: 25px auto 0;
+
+}
+.ubicacion iframe.visible {
+  display: block;
+}
+
+.ubicacion h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 26px;
+  font-weight: 400;
+  margin: 25px 0 15px;
+}
+
+.ubicacion p {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.boton-mapa {
+  display: block;
+    width: fit-content;
+
+  margin: 25px auto 0;
+  padding: 12px 25px;
+  border: 1px solid #6b705c;
+  color: var(--texto);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+.cierre {
+  min-height: auto;
+  padding: 60px 20px;
+  background: var(--fondo);
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.mensaje-final {
+  max-width: 450px;
+  line-height: 1.7;
+  font-family: "Playfair Display", serif;
+}
+
+.cierre h2 {
+  font-family: "Great Vibes", cursive;
+  font-size: 52px;
+  font-weight: 400;
+  margin-top: 30px;
+}
+.hero {
+  background: var(--blanco);
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  position: relative;
+}
+.invitacion {
+  position: relative;
+  padding: 80px 20px;
+  background: var(--fondo);
+  text-align: center;
+  border: 1px solid var(--borde);
+}
+.tarjeta-invitacion {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 60px 40px;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  box-shadow: 0 10px 30px rgba(63, 70, 53, 0.08);
+   border-radius: 2px;
+}
+.video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  object-fit: cover;
+}
+.video.fade-out {
+  filter: blur(8px);
+  transform: scale(1.01);
+  transition:
+    filter 6s ease,
+    transform 5s ease;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: var(--texto);
+  max-width: 600px;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 8px;
+  border: none;
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 5s ease;
+}
+.hero-content.visible {
+  opacity: 1;
+}
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.25);
+}
+@media (max-width: 600px) {
+  .hero-content {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 55px;
+  }
+  .hero {
+    min-height: 95vh;
+    padding: 0;
+
+  }
+  .tarjeta-invitacion {
+  padding: 50px 20px;
+}
+.contador {
+    gap: 20px;
+  }
+
+  .contador div {
+    width: 70px;
+  }
+}

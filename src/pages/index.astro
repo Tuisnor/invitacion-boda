@@ -1,17 +1,196 @@
 ---
-
+import "../styles/style.css";
+import "@fortawesome/fontawesome-free/css/all.css";
+import invitados from "../data/invitados.json";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Josué & Mariuxi | Nuestra Boda</title>
+    <meta property="og:title" content="Josué & Mariuxi | Nuestra Boda" />
+    <meta property="og:description" content="Tenemos una invitación especial para ti." />
+    <meta property="og:image" content="/og-image.png" />
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <video class="video" src="/video/boda.mp4" autoplay muted playsinline>
+        </video>
+        <div class="overlay"></div>
+        <div class="hero-content">
+          <div class="decoracion">❧</div>
+          <h1>Josué & Mariuxi</h1>
+          <p class="scroll">Desliza para continuar <span>↓</span></p>
+        </div>
+      </section>
+      <section class="bienvenida">
+        <p class="saludo">Queremos compartir este día contigo</p>
+
+        <h2 class="nombre-invitado"></h2>
+
+        <p class="texto-bienvenida">
+          Estás cordialmente invitado/a a celebrar con nosotros este día tan
+          especial.
+        </p>
+      </section>
+      <section class="invitacion">
+        <div class="tarjeta-invitacion">
+          <p class="versiculo">
+            "POR TANTO, LO QUE DIOS HA UNIDO, NO LO SEPARE EL HOMBRE."
+          </p>
+          <p class="referencia">MATEO 19:6</p>
+          <div class="fecha-boda">
+            <p class="fecha">OCT | 24 | 2026</p>
+            <p class="dia">SÁBADO</p>
+          </div>
+          <p class="mensaje">Te esperamos...</p>
+        </div>
+      </section>
+
+      <section class="cuenta">
+        <i class="fa-solid fa-clock icono-seccion"></i>
+        <p class="titulo-cuenta">Falta poco para nuestro gran día</p>
+
+        <div class="contador">
+          <div>
+            <span id="dias">00</span>
+            <small>DÍAS</small>
+          </div>
+
+          <div>
+            <span id="horas">00</span>
+            <small>HORAS</small>
+          </div>
+
+          <div>
+            <span id="minutos">00</span>
+            <small>MINUTOS</small>
+          </div>
+
+          <div>
+            <span id="segundos">00</span>
+            <small>SEGUNDOS</small>
+          </div>
+        </div>
+      </section>
+      <section class="ceremonia">
+        <i class="fa-solid fa-church icono-seccion"></i>
+        <p class="etiqueta">LA CEREMONIA</p>
+
+        <h2>Templo Metropolitano Alianza</h2>
+
+        <p class="hora-ceremonia">17:00 PM</p>
+
+        <p class="direccion-ceremonia">Av. Metropolitana, al lado de Aneta.</p>
+      </section>
+      <section class="ubicacion">
+        <i class="fa-solid fa-location-dot icono-seccion"></i>
+        <p class="etiqueta">¿CÓMO LLEGAR?</p>
+
+        <h2>Templo Metropolitano Alianza</h2>
+
+        <p>Av. Metropolitana, al lado de Aneta.</p>
+        <a href="#" class="boton-mapa">Ver ubicación</a>
+
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.1305659663917!2d-80.4684462!3d-1.0638588!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x902bf2c798fa6bd7%3A0xc1e498ee8fcf853b!2sTemplo%20Metropolitano%20Alianza!5e0!3m2!1ses!2sec!4v1789683385574!5m2!1ses!2sec"
+          width="600"
+          height="450"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </section>
+      <section class="cierre">
+        <div class="separador">❦</div>
+
+        <p class="mensaje-final">
+          Te esperamos para compartir juntos este día tan especial.
+        </p>
+
+        <h2>Josué & Mariuxi</h2>
+      </section>
+    </main>
+    <script define:vars={{ invitados }}>
+      const video = document.querySelector(".video");
+      const heroContent = document.querySelector(".hero-content");
+
+      if (video) {
+        video.addEventListener("timeupdate", () => {
+          const faltan = video.duration - video.currentTime;
+
+          if (faltan <= 5) {
+            video.classList.add("fade-out");
+            heroContent.classList.add("visible");
+          }
+        });
+        video.addEventListener("ended", () => {
+          video.currentTime = 0;
+          video.play();
+        });
+      }
+      const nombre = document.querySelector(".nombre-invitado");
+      const params = new URLSearchParams(window.location.search);
+      const parametro = params.get("invitado");
+      const idInvitado = parametro ? parametro.toLowerCase() : null;
+      const datosInvitado = invitados.find(
+        (persona) => persona.id === idInvitado,
+      );
+      if (nombre) {
+        nombre.textContent = datosInvitado ? datosInvitado.nombre : "Invitado";
+      }
+      console.log(datosInvitado);
+
+      function actualizarContador() {
+        const fechaBoda = new Date("2026-10-24T17:00");
+        const ahora = new Date();
+        const diferencia = fechaBoda - ahora;
+        const dias = Math.floor(diferencia / 1000 / 60 / 60 / 24);
+        const horas = Math.floor((diferencia / 1000 / 60 / 60) % 24);
+        const minutos = Math.floor((diferencia / 1000 / 60) % 60);
+        const segundos = Math.floor((diferencia / 1000) % 60);
+        document.querySelector("#dias").textContent = dias;
+        document.querySelector("#horas").textContent = horas;
+        document.querySelector("#minutos").textContent = minutos;
+        document.querySelector("#segundos").textContent = segundos;
+      }
+      const bienvenida = document.querySelector(".bienvenida");
+
+      const observer = new IntersectionObserver(
+        (entradas) => {
+          if (entradas[0].isIntersecting) {
+            bienvenida.classList.add("visible");
+            observer.unobserve(bienvenida);
+          }
+        },
+        {
+          threshold: 0.4,
+        },
+      );
+
+      observer.observe(bienvenida);
+      actualizarContador();
+
+      setInterval(actualizarContador, 1000);
+
+      const botonMapa = document.querySelector(".boton-mapa");
+      const iframeMapa = document.querySelector(".ubicacion iframe");
+      botonMapa.addEventListener("click", (e) => {
+        e.preventDefault();
+        iframeMapa.classList.toggle("visible");
+        if (iframeMapa.classList.contains("visible")) {
+          botonMapa.textContent = "Ocultar ubicación";
+        } else {
+          botonMapa.textContent = "Ver ubicación";
+        }
+      });
+    </script>
+  </body>
 </html>
