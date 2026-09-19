@@ -1,106 +1,137 @@
 [
   {
     "id": "david",
-    "nombre": "David Cerón"
+    "nombre": "Joven David Cerón",
+    "admitidos": 1
   },
   {
     "id": "mercedes",
-    "nombre": "Mercedes Cunalata"
+    "nombre": "Sra. Mercedes Cunalata",
+    "admitidos": 1
   },
   {
     "id": "alexander",
-    "nombre": "Sr. Alexander Diaz y Esposa"
+    "nombre": "Sr. Alexander Diaz y Esposa",
+    "admitidos": 2
   },
   {
     "id": "jose",
-    "nombre": "Sr. Jose Scippa y Familia"
+    "nombre": "Sr. Jose Scippa y Familia",
+    "admitidos": 4
   },
   {
     "id": "ariel",
-    "nombre": "Sr. Ariel Triana y Esposa"
+    "nombre": "Sr. Ariel Triana y Esposa",
+    "admitidos": 2
   },
   {
     "id": "bryan",
-    "nombre": "Sr. Bryan Diaz y Familia"
+    "nombre": "Sr. Bryan Diaz y Familia",
+    "admitidos": 3
   },
   {
     "id": "adrian",
-    "nombre": "Sr. Adrian Diaz y Familia"
+    "nombre": "Sr. Adrian Diaz y Familia",
+    "admitidos": 3
   },
   {
     "id": "anibal",
-    "nombre": "Sr. Anibal Coello y Familia"
+    "nombre": "Sr. Anibal Coello y Familia",
+    "admitidos": 4
   },
   {
     "id": "jairon",
-    "nombre": "Sr. Jairon Fuentes y Familia"
+    "nombre": "Sr. Jairon Fuentes y Familia",
+    "admitidos": 4
   },
   {
     "id": "kevin",
-    "nombre": "Sr. Kevin Buitron y Familia"
+    "nombre": "Sr. Kevin Buitron y Familia",
+    "admitidos": 4
   },
   {
     "id": "ignacio",
-    "nombre": "Sr. Ignacio Espinoza y Esposa"
+    "nombre": "Sr. Ignacio Espinoza y Esposa",
+    "admitidos": 2
   },
   {
     "id": "olegario",
-    "nombre": "Sr. Olegario Espinoza y Esposa"
+    "nombre": "Sr. Olegario Espinoza y Esposa",
+    "admitidos": 3
   },
   {
     "id": "rocio",
-    "nombre": "Dra. Rocio Garcia y Esposo"
+    "nombre": "Dra. Rocio Garcia y Esposo",
+    "admitidos": 2
   },
   {
     "id": "jorge",
-    "nombre": "Sr. Jorge Villigua y Esposa"
+    "nombre": "Sr. Jorge Villigua y Esposa",
+    "admitidos": 2
   },
   {
     "id": "olguita",
-    "nombre": "Dra. Olguita Mera y Esposo"
+    "nombre": "Dra. Olguita Mera y Esposo",
+    "admitidos": 2
   },
   {
     "id": "alexis",
-    "nombre": "Dr. Alexis Choez"
+    "nombre": "Dr. Alexis Choez",
+    "admitidos": 1
   },
   {
     "id": "diego",
-    "nombre": "Sr. Diego Moya y Esposa"
+    "nombre": "Sr. Diego Moya y Esposa",
+    "admitidos": 2
   },
   {
     "id": "fanny",
-    "nombre": "Sra. Fanny Villigua"
+    "nombre": "Sra. Fanny Villigua",
+    "admitidos": 1
   },
   {
     "id": "angela",
-    "nombre": "Sra. Angela Villigua y Esposo"
+    "nombre": "Sra. Angela Villigua y Esposo",
+    "admitidos": 2
   },
   {
     "id": "vicenta",
-    "nombre": "Sra. Vicenta Villigua"
+    "nombre": "Sra. Vicenta Villigua",
+    "admitidos": 1
   },
   {
     "id": "josselin",
-    "nombre": "Sra. Josselin Zambrano y Familia"
+    "nombre": "Sra. Josselin Zambrano y Familia",
+    "admitidos": 3
   },
   {
     "id": "yamilec",
-    "nombre": "Sra. Yamilec Molina e Hijos"
+    "nombre": "Sra. Yamilec Molina e Hijos",
+    "admitidos": 4
   },
   {
     "id": "andres",
-    "nombre": "Sr. Andres Mejia y Esposa"
+    "nombre": "Sr. Andres Mejia y Esposa",
+    "admitidos": 2
   },
   {
     "id": "paul",
-    "nombre": "Lcd. Paul Alava y Esposa"
+    "nombre": "Lcd. Paul Alava y Esposa",
+    "admitidos": 2
   },
   {
     "id": "andrea",
-    "nombre": "Sra. Andrea Fernandez"
+    "nombre": "Sra. Andrea Fernandez",
+    "admitidos": 1
   },
   {
     "id": "diana",
-    "nombre": "Lcd. Diana Garcia"
+    "nombre": "Lcd. Diana Garcia",
+    "admitidos": 1
+  },
+  {
+    "id": "alejandro",
+    "nombre" :"Joven Alejandro Cedeño",
+    "admitidos": 1
   }
 ]

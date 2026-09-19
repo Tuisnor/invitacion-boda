@@ -15,7 +15,10 @@ import invitados from "../data/invitados.json";
     <meta name="generator" content={Astro.generator} />
     <title>Josué & Mariuxi | Nuestra Boda</title>
     <meta property="og:title" content="Josué & Mariuxi | Nuestra Boda" />
-    <meta property="og:description" content="Tenemos una invitación especial para ti." />
+    <meta
+      property="og:description"
+      content="Tenemos una invitación especial para ti."
+    />
     <meta property="og:image" content="/og-image.png" />
   </head>
   <body>
@@ -108,6 +111,35 @@ import invitados from "../data/invitados.json";
           loading="lazy"
           referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </section>
+      <section class="regalo">
+        <i class="fa-solid fa-gift icono-seccion"></i>
+
+        <p class="etiqueta">UN DETALLE ESPECIAL</p>
+        <div class="separador">❦</div>
+
+        <p>Su presencia es nuestro mejor regalo.</p>
+
+        <p>
+          Si desea tener un detalle con nosotros,<br />
+          lo estaremos recibiendo en sobre cerrado<br />
+          en la recepción de nuestra boda.
+        </p>
+      </section>
+      <section class="admision">
+        <i class="fa-solid fa-users icono-seccion"></i>
+
+        <p class="etiqueta">ADMISIÓN</p>
+
+        <h2 id="cantidad-admitidos">
+          <span id="numero-admitidos">0</span>
+          <span id="texto-admitidos">PERSONAS</span>
+        </h2>
+        <p>
+          Esta ocasión ha sido preparada con mucho cariño para compartirla entre
+          adultos. Agradecemos de corazón su comprensión y por acompañarnos en
+          este día tan especial.
+        </p>
+      </section>
       <section class="cierre">
         <div class="separador">❦</div>
 
@@ -146,12 +178,23 @@ import invitados from "../data/invitados.json";
       if (nombre) {
         nombre.textContent = datosInvitado ? datosInvitado.nombre : "Invitado";
       }
-      console.log(datosInvitado);
+      const numeroAdmitidos = document.querySelector("#numero-admitidos");
+      const textoAdmitidos = document.querySelector("#texto-admitidos");
+
+      if (numeroAdmitidos && textoAdmitidos && datosInvitado) {
+        numeroAdmitidos.textContent = datosInvitado.admitidos;
+        textoAdmitidos.textContent =
+          datosInvitado.admitidos === 1 ? "PERSONA" : "PERSONAS";
+      }
+
 
       function actualizarContador() {
         const fechaBoda = new Date("2026-10-24T17:00");
         const ahora = new Date();
         const diferencia = fechaBoda - ahora;
+        if (diferencia <= 0) {
+          return;
+        }
         const dias = Math.floor(diferencia / 1000 / 60 / 60 / 24);
         const horas = Math.floor((diferencia / 1000 / 60 / 60) % 24);
         const minutos = Math.floor((diferencia / 1000 / 60) % 60);
@@ -174,6 +217,21 @@ import invitados from "../data/invitados.json";
           threshold: 0.4,
         },
       );
+      const admision = document.querySelector(".admision");
+
+      const observerAdmision = new IntersectionObserver(
+        (entradas) => {
+          if (entradas[0].isIntersecting) {
+            admision.classList.add("visible");
+            observerAdmision.unobserve(admision);
+          }
+        },
+        {
+          threshold: 0.5,
+        },
+      );
+
+      observerAdmision.observe(admision);
 
       observer.observe(bienvenida);
       actualizarContador();
