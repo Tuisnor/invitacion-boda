@@ -15,11 +15,20 @@ import invitados from "../data/invitados.json";
     <meta name="generator" content={Astro.generator} />
     <title>Josué & Mariuxi | Nuestra Boda</title>
     <meta property="og:title" content="Josué & Mariuxi | Nuestra Boda" />
+    <meta property="og:title" content="Josué & Mariuxi | Nuestra Boda" />
     <meta
       property="og:description"
       content="Tenemos una invitación especial para ti."
     />
-    <meta property="og:image" content="/og-image.png" />
+    <meta
+      property="og:image"
+      content="https://invitacion-boda.josue-y-mariuxi.workers.dev/og-image.png"
+    />
+    <meta
+      property="og:url"
+      content="https://invitacion-boda.josue-y-mariuxi.workers.dev/"
+    />
+    <meta property="og:type" content="website" />
   </head>
   <body>
     <main>
@@ -186,7 +195,6 @@ import invitados from "../data/invitados.json";
         textoAdmitidos.textContent =
           datosInvitado.admitidos === 1 ? "PERSONA" : "PERSONAS";
       }
-
 
       function actualizarContador() {
         const fechaBoda = new Date("2026-10-24T17:00");
