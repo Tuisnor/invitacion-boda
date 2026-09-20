@@ -133,5 +133,15 @@
     "id": "alejandro",
     "nombre" :"Joven Alejandro Cedeño",
     "admitidos": 1
+  },
+  {
+    "id": "aurorita",
+    "nombre": "Aurorita Saltos",
+    "admitidos": 1
+  },
+  {
+    "id": "fannygarcia",
+    "nombre": "Fanny García",
+    "admitidos": 1
   }
 ]
