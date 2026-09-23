@@ -143,5 +143,16 @@
     "id": "fannygarcia",
     "nombre": "Fanny García",
     "admitidos": 1
+  },
+  {
+    "id": "erick",
+    "nombre": "Joven Erick Rivas ",
+    "admitidos": 1
+  },
+  {
+    "id": "gema",
+    "nombre": "Srta. Gema Mantuano",
+    "admitidos": 1
   }
+
 ]
